@@ -66,11 +66,18 @@ jobs:
           cache-to: type=gha,mode=max
       - name: Smoke test the image
         run: |
-          docker run -d --rm --name resume -p 3000:3000 promptfolio:ci
+          # No --rm: a container that dies on start must keep its logs for the failure path.
+          docker run -d --name resume -p 3000:3000 promptfolio:ci
           for i in $(seq 1 20); do
             if curl -fsS http://127.0.0.1:3000/api/ready; then ok=1; break; fi; sleep 1
           done
-          [ "${ok:-}" = 1 ] || { docker logs resume; exit 1; }
+          if [ "${ok:-}" != 1 ]; then
+            echo '::group::container logs'; docker logs resume; echo '::endgroup::'
+            echo '::group::runtime diagnostics'
+            docker run --rm --entrypoint /bin/sh promptfolio:ci -c 'node -v; ldd /usr/local/bin/node' || true
+            echo '::endgroup::'
+            exit 1
+          fi
           curl -fsS http://127.0.0.1:3000/ | grep -q "<h1"
           curl -fsS http://127.0.0.1:3000/api/resume | grep -q '"basics"'
-          docker stop resume
+          docker rm -f resume
