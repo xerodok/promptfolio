@@ -45,7 +45,7 @@ there to rank options, not to invoice you.
 - **No state, no secrets, no environment required.** `/tmp` is the only
   writable path; run read-only, non-root, no capabilities — the provided
   manifests already do.
-- **Footprint**: ~257 MB image, ~40 MB RSS, 128 MiB is a comfortable cap;
+- **Footprint**: ~210 MB image, ~40 MB RSS, 128 MiB is a comfortable cap;
   details below.
 - **Updating is replacing**: new image (or new static folder), nothing to
   migrate. Rolling back is the previous tag (`sha-<commit>` tags exist for
@@ -61,7 +61,7 @@ one build in 2026-10, so you can judge the alternatives:
 | ------------------------------------ | ------ | ------------------------------ |
 | `node:22-alpine` (the obvious one)   | 322 MB | npm, corepack, yarn never used |
 | `gcr.io/distroless/nodejs22`         | 288 MB | no shell at all, uid 65532     |
-| **Alpine + stripped Node (default)** | 257 MB | `sh` present, uid 100          |
+| **Alpine + stripped Node (default)** | 210 MB | `sh` present, uid 100          |
 | `pnpm export:static` (no server)     | ~1 MB  | static files                   |
 
 The app layer (standalone server, static assets, `public/`) is about 60 MB;

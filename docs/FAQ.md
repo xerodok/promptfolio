@@ -19,7 +19,7 @@ API and health probes, the container on Cloud Run scales to zero and costs
 cents.
 
 **How big is it?**
-Image ~257 MB (Node is ~190 MB of that), ~40 MB RSS at rest, ~1 MB as static
+Image ~210 MB (the Node binary is most of that), ~40 MB RSS at rest, ~1 MB as static
 files. `docs/DEPLOYMENT.md` has the measurements.
 
 **Does it need a database or any secrets?**

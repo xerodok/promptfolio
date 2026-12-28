@@ -62,7 +62,7 @@ saving.
 
 - Memory: ~40 MB RSS at rest; cap at 128 Mi.
 - CPU: negligible; 50m request is comfortable.
-- Disk: the image (~257 MB) and nothing else. `/tmp` holds only what Node
+- Disk: the image (~210 MB) and nothing else. `/tmp` holds only what Node
   needs and is a tmpfs.
 - Network: one HTTP port. Outbound: none at runtime.
 
