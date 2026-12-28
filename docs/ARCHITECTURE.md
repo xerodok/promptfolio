@@ -10,7 +10,7 @@ that shaped them, and what changes between deployment targets.
 and two presentation files are validated with Zod at build time and bundled
 into a Next.js app. Every page is prerendered, so at runtime the server mostly
 hands out files it already has; the only request-time code is two probe
-routes. The site ships as a ~257 MB non-root container that idles at ~40 MB of
+routes. The site ships as a ~210 MB non-root container that idles at ~40 MB of
 memory, or as ~1 MB of static files.
 
 ## Routes
@@ -111,7 +111,7 @@ flowchart TB
     PR --> SA[.next/standalone<br/>server.js + traced node_modules ~60 MB]
     PR --> ST[.next/static<br/>hashed chunks ~1 MB]
   end
-  SA --> IMG[container image<br/>alpine + stripped node + app<br/>~257 MB]
+  SA --> IMG[container image<br/>alpine + stripped node + app<br/>~210 MB]
   ST --> IMG
   SA --> EXP[scripts/static-export.mjs<br/>out/static ~1 MB]
   ST --> EXP

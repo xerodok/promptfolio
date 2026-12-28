@@ -26,7 +26,7 @@
 **One [JSON Resume](https://jsonresume.org/schema) document in.** Out: a
 Tabby-inspired site with an interactive `bash`-style terminal, an About page,
 a print view for PDF, a JSON API, and health probes — shipped as a signed,
-multi-arch, non-root container (~257 MB, ~40 MB RSS) or as ~1 MB of static
+multi-arch, non-root container (~210 MB, ~40 MB RSS) or as ~1 MB of static
 files. No database, no secrets, no third-party requests.
 
 > This repository is a **template** by [Chris Russell](https://chrisrussell.io).

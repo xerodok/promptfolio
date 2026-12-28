@@ -3,11 +3,12 @@
 # standalone server. Build with:
 #   docker build --build-arg GIT_SHA=$(git rev-parse --short HEAD) -t promptfolio .
 #
-# Size: the app (standalone server + static assets + public/) is ~60 MB; the
-# Node binary is the rest. Measured on the same build (2026-10):
+# Size: the app (standalone server + static assets + public/) is a few tens of
+# MB; the Node binary is the rest. Measured on the same build (2026-10, Node 22):
 #   node:22-alpine runtime ............ 322 MB
 #   distroless nodejs22-debian12 ...... 288 MB  (no shell, uid 65532)
 #   alpine + stripped node (this) ..... 257 MB  (sh present, uid 100)
+# Since sharp left the standalone output (1.2) the image is ~210 MB.
 # Deleting files in a later layer never shrinks an image, so the runtime
 # starts from bare Alpine and copies in only the Node binary (debug symbols
 # stripped) and its two runtime libraries. For the true minimum, skip the
