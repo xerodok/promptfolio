@@ -73,7 +73,8 @@ add in `site.json`. A Settings tab remembers per-browser preferences
    prompt) and `content/about.json` (the About page). Drop a `photo.jpg` and
    any employer logos into `public/`. Every field is documented in
    [docs/CUSTOMIZING.md](docs/CUSTOMIZING.md).
-4. `pnpm install && pnpm dev` → http://localhost:3000 → type `help`.
+4. Node 26 and pnpm (`npm install -g pnpm`), then `pnpm install && pnpm dev`
+   → http://localhost:3000 → type `help`.
 
 Or hand the repository to a coding agent: [AGENTS.md](AGENTS.md) is written so
 an agent can take it from template to a deployed resume with your content.

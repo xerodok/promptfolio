@@ -120,14 +120,15 @@ flowchart TB
 ```
 
 - `output: "standalone"` makes Next.js trace exactly the files `server.js`
-  needs, which is why the app layer is ~60 MB instead of a full
-  `node_modules`.
+  needs, and `outputFileTracingExcludes` drops sharp (unused, since images
+  are served unoptimized), which is why the app layer is ~25 MB instead of a
+  full `node_modules`.
 - The Dockerfile has five stages: `base` (Node + pnpm), `deps` (frozen
   lockfile install with a cache mount), `build`, `nodebin` (strips debug
   symbols from the Node binary), and a `runtime` stage on bare Alpine that
-  receives only the stripped binary, two libraries and the build output.
+  receives only the stripped binary, three libraries and the build output.
   Deleting files in a later layer never shrinks an image, which is why the
-  runtime starts from scratch rather than from `node:22-alpine`.
+  runtime starts from scratch rather than from `node:26-alpine`.
 - `scripts/static-export.mjs` rewrites the prerendered HTML so assets resolve
   relative to the page (Next emits absolute `/_next/` paths and the Turbopack
   runtime strips a base path from each script's `src`), copies `public/`,
