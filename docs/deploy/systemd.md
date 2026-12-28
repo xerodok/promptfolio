@@ -1,12 +1,12 @@
 # Deploy: bare metal with systemd (no containers)
 
 The production build is a self-contained Node server. On any Linux box with
-Node 22 you can run it directly under systemd, hardened with the unit's
+Node 26 (or any active LTS from 22) you can run it directly under systemd, hardened with the unit's
 sandboxing options instead of a container runtime.
 
 ## Prerequisites
 
-- Linux with systemd, Node 22 (`node -v`), pnpm (`corepack enable`).
+- Linux with systemd, Node 26 (`node -v`; 22 and 24 still work), pnpm (`npm install -g pnpm`; Node 22 and 24 can also `corepack enable`).
 - A clone of your fork on the box, or the build output copied to it.
 
 ## 1. Build

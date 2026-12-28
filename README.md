@@ -7,7 +7,7 @@
   <a href="https://github.com/xerodok/promptfolio/actions/workflows/release.yml"><img alt="Release" src="https://github.com/xerodok/promptfolio/actions/workflows/release.yml/badge.svg"></a>
   <a href="https://github.com/xerodok/promptfolio/pkgs/container/promptfolio"><img alt="Image" src="https://img.shields.io/badge/ghcr.io-promptfolio-0c131b?logo=docker&logoColor=white"></a>
   <img alt="Next.js 16" src="https://img.shields.io/badge/Next.js-16-000?logo=nextdotjs&logoColor=white">
-  <img alt="Node 22" src="https://img.shields.io/badge/Node-22-339933?logo=nodedotjs&logoColor=white">
+  <img alt="Node 26" src="https://img.shields.io/badge/Node-26-339933?logo=nodedotjs&logoColor=white">
   <a href="./LICENSE"><img alt="MIT" src="https://img.shields.io/badge/license-MIT-3b8ff2"></a>
 </p>
 

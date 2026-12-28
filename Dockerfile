@@ -14,15 +14,18 @@
 # stripped) and its two runtime libraries. For the true minimum, skip the
 # server entirely: `pnpm export:static` is ~1 MB of files.
 
-ARG NODE_VERSION=22
+ARG NODE_VERSION=26
 # Install and build run natively on the builder (BUILDPLATFORM); a cross-build
 # emulates only the two short stages below that assemble the target image.
 # next.config.ts excludes sharp from the output, so nothing platform-specific
 # crosses from the build stage into the runtime stage.
 FROM --platform=$BUILDPLATFORM node:${NODE_VERSION}-alpine AS base
 ENV PNPM_HOME=/pnpm PATH=/pnpm:$PATH NEXT_TELEMETRY_DISABLED=1
-RUN corepack enable
 WORKDIR /app
+# Node 25+ no longer bundles Corepack, so install the pnpm release that
+# package.json pins (packageManager) with npm instead of `corepack enable`.
+COPY package.json ./
+RUN npm install -g --no-fund --no-audit pnpm@$(node -p "require('./package.json').packageManager.split('@')[1].split('+')[0]")
 
 # --- deps: install with a cached, frozen lockfile --------------------------
 FROM base AS deps

@@ -10,7 +10,7 @@ supports custom headers (Cloudflare Pages and Netlify read a `_headers` file).
 
 ## Prerequisites
 
-- Node 22 and pnpm (`corepack enable`), a clone of your fork.
+- Node 26 (any active LTS from 22 works) and pnpm (`npm install -g pnpm`; Node 22 and 24 can also `corepack enable`), a clone of your fork.
 - An account on one static host: GitHub Pages, Cloudflare Pages, Netlify,
   or an S3 bucket.
 
@@ -49,14 +49,14 @@ file and the certificate).
 
 1. Dashboard → Workers & Pages → Create → Pages → connect the repository.
 2. Build command: `pnpm build && pnpm export:static`. Output directory: `out/static`.
-   Set the environment variable `NODE_VERSION=22`.
+   Set the environment variable `NODE_VERSION=26`.
 3. Deploy. Every push to `main` redeploys; preview URLs for branches are
    automatic. Custom domain under the project's _Custom domains_ tab.
 
 ## Netlify
 
 Build command `pnpm build && pnpm export:static`, publish directory
-`out/static`, environment `NODE_VERSION=22`. Add a `_redirects` file with
+`out/static`, environment `NODE_VERSION=26`. Add a `_redirects` file with
 `/about /about.html 200` if you want the extension-less URL.
 
 ## S3 + CloudFront (AWS)

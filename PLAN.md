@@ -1,6 +1,6 @@
 # Promptfolio — Plan
 
-## Status (2026-11-15)
+## Status (2026-12-27)
 
 Done: the site, print view, JSON API and probes; the About page; employer and
 school logos; a shell-like terminal with a Settings tab and text-only commands from
@@ -69,7 +69,7 @@ content/about.json   ──┤  (the About page)
 - **Observability hooks**: `/api/health` exposes version and commit from build
   args.
 - **Container**: multi-stage Dockerfile built on `node:22-alpine`, running on
-  bare Alpine 3.24 with a stripped Node binary; standalone output, non-root
+  bare Alpine 3.25 with a stripped Node binary; standalone output, non-root
   user, read-only root filesystem in compose, HEALTHCHECK.
 - **CI**: GitHub Actions runs lint, typecheck, tests, format check and build,
   then builds the image and smoke-tests `/`, `/api/ready` and `/api/resume`;
