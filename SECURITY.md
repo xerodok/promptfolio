@@ -37,7 +37,7 @@ Keep these when you write your own manifests; none of them costs anything.
 
 ## Image
 
-- Runtime stage is bare Alpine plus a stripped Node binary and two libraries:
+- Runtime stage is bare Alpine plus a stripped Node binary and three libraries:
   no package manager, no curl/wget, no build tools. The health probe is a
   Node script.
 - Base images and GitHub Actions are pinned (actions by commit SHA) and bumped

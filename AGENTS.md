@@ -30,11 +30,12 @@ fails the build, never a page.
 | Lint/format | ESLint 9 (eslint-config-next), Prettier 3              | `pnpm lint`, `pnpm format:check`.                 |
 | Fonts       | `@fontsource-variable` Source Sans 3 / Source Code Pro | Self-hosted; no Google Fonts at build or runtime. |
 | Package mgr | pnpm (version pinned in `package.json`)                | Use `pnpm`, never npm or yarn.                    |
-| Node        | 22 (`.nvmrc`)                                          |                                                   |
+| Node        | 26 (`.nvmrc`)                                          | Node 25+ has no Corepack: `npm install -g pnpm`.  |
 
 ## Commands
 
 ```bash
+npm install -g pnpm          # once per machine: Node 26 ships without Corepack (22 and 24 can `corepack enable`)
 pnpm install                 # once
 pnpm dev                     # http://localhost:3000
 pnpm check                   # lint + typecheck + test + format:check  (run before every commit)
@@ -108,6 +109,25 @@ docs/               ARCHITECTURE, CUSTOMIZING, CONFIGURATION, DEPLOYMENT (hub) +
     commits or pull requests, no tool session links. Agents: write the
     message, leave the attribution out.
 
+## How changes land
+
+- `main` is always releasable and is never pushed to directly. Every
+  change, docs and dependency bumps included, is a branch and a pull
+  request, and the `protect-main` ruleset lets it merge only when the three
+  CI checks are green (lint/typecheck/test/build, secret scan, container
+  build and smoke test). The same ruleset keeps history linear and refuses
+  deletion and force-pushes.
+- Merge with a rebase (`gh pr merge <n> --rebase --delete-branch`), so every
+  commit on `main` is one that CI ran. Dependabot PRs are squash-merged with
+  the PR title as the subject; when two touch the same file, merge one and
+  comment `@dependabot rebase` on the other.
+- Releases are annotated `vX.Y.Z` tags on `main`, pushed by name and never
+  with `--tags`; see "Cutting a release" in `docs/OPERATIONS.md`. The tag
+  name is what `/api/health` and the footer report.
+- Working from a fork that merges this template (the author does): branch in
+  a worktree off `upstream/main`, open the PR against the template, and
+  `git merge upstream/main` in the fork once it lands.
+
 ## Adding things
 
 - **A new section**: add a Zod field in `siteSchema.sections` (or
@@ -138,11 +158,12 @@ Before you report a change as done:
 
 ## Deployment summary
 
-`Dockerfile` builds a standalone Next.js server on `node:22-alpine`, runs it on
-bare Alpine 3.25 with a stripped Node binary as a non-root user, exposes 3000 and has a HEALTHCHECK. `docker-compose.yml` runs it
-read-only. `deploy/kubernetes/` is a Kustomize base with probes wired to the API.
-`release.yml` pushes `ghcr.io/<owner>/<repo>` on pushes to `main` and on tags.
-Details in `docs/DEPLOYMENT.md`.
+`Dockerfile` builds a standalone Next.js server on `node:26-alpine`, runs it on
+bare Alpine 3.25 with a stripped Node binary and its three runtime libraries
+as a non-root user, exposes 3000 and has a HEALTHCHECK. `docker-compose.yml`
+runs it read-only. `deploy/kubernetes/` is a Kustomize base with probes wired
+to the API. `release.yml` pushes `ghcr.io/<owner>/<repo>` on pushes to `main`
+and on tags. Details in `docs/DEPLOYMENT.md`.
 
 <!-- BEGIN:nextjs-agent-rules -->
 

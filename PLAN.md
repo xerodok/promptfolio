@@ -1,18 +1,21 @@
 # Promptfolio — Plan
 
-## Status (2026-12-27)
+## Status (2026-12-28)
 
 Done: the site, print view, JSON API and probes; the About page; employer and
 school logos; a shell-like terminal with a Settings tab and text-only commands from
 `site.json`; a schema.org `Person` for search engines; an enforced Content
-Security Policy; a signed multi-arch image cross-built natively; a ~1 MB static export; the architecture, configuration, operations,
+Security Policy; a signed multi-arch image cross-built natively on Node 26 and
+Alpine 3.25; a ~1 MB static export; the architecture, configuration, operations,
 security, FAQ and per-medium deployment docs (`docs/deploy/`: static,
 Docker/Compose + proxies, Podman/Quadlet, systemd, Kubernetes, Cloud Run, AWS,
 Fly/Azure/Render, with units, snippets, Terraform and a Pages workflow); issue
 templates and a "pick your path" README. The template is used in production by
 its author from a private fork (see "Keeping real content out of a public fork"
-in `docs/DEPLOYMENT.md`), deployed to a home lab behind a reverse proxy. Cloud
-paths are written from provider docs and not exercised by CI.
+in `docs/DEPLOYMENT.md`), deployed to a home lab behind a reverse proxy. Every
+change reaches `main` through a pull request gated by CI (AGENTS.md, "How
+changes land"). Cloud paths are written from provider docs and not exercised
+by CI.
 
 ## Roadmap, in order
 
@@ -21,6 +24,9 @@ paths are written from provider docs and not exercised by CI.
 3. **Stricter CSP** — the policy is enforced; drop `'unsafe-inline'` from
    `script-src` by hashing the inline hydration scripts at build time.
 4. **Lighthouse in CI** — a performance/accessibility/SEO budget on every push.
+5. **Browser smoke test in CI** — Playwright against the built image at 390px
+   and 1440px, failing on console errors, so a deploy never finds a blank page.
+6. **GitHub Releases** — notes generated for every `v*` tag next to the image.
 
 ## What it is
 
@@ -68,7 +74,7 @@ content/about.json   ──┤  (the About page)
   so the terminal never drifts from the page.
 - **Observability hooks**: `/api/health` exposes version and commit from build
   args.
-- **Container**: multi-stage Dockerfile built on `node:22-alpine`, running on
+- **Container**: multi-stage Dockerfile built on `node:26-alpine`, running on
   bare Alpine 3.25 with a stripped Node binary; standalone output, non-root
   user, read-only root filesystem in compose, HEALTHCHECK.
 - **CI**: GitHub Actions runs lint, typecheck, tests, format check and build,

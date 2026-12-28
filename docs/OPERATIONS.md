@@ -68,18 +68,21 @@ saving.
 
 ## Cutting a release
 
-Releases are annotated tags on `main`:
+Releases are annotated tags on `main`, cut after the pull request has merged
+and CI on the merge commit is green (that run is the release's test run):
 
 ```sh
-git tag -a v1.2.0 -m "v1.2.0: what changed"
-git push origin v1.2.0
+git tag -a v1.3.0 -m "v1.3.0: what changed"
+git push origin v1.3.0        # by name; never `git push --tags`
 ```
 
-`release.yml` builds the tag and publishes `ghcr.io/<owner>/<repo>:1.2.0`,
-`:1.2` and `:latest`; pushes to `main` keep publishing `:main` and
+`release.yml` builds the tag and publishes `ghcr.io/<owner>/<repo>:1.3.0`,
+`:1.3` and `:latest`; pushes to `main` keep publishing `:main` and
 `:sha-<commit>`. `APP_VERSION` inside the image is the tag name, which is what
 `/api/health` and the footer show. The `protect-tags` ruleset refuses to delete
-or move a `v*` tag, so a bad release gets a new tag, never a rewritten one.
+or move a `v*` tag, so a bad release gets a new tag, never a rewritten one;
+`protect-main` lets only CI-green pull requests reach `main` in the first
+place (AGENTS.md, "How changes land").
 
 ## Routine maintenance
 
@@ -95,7 +98,9 @@ or move a `v*` tag, so a bad release gets a new tag, never a rewritten one.
   that one command when the package you are adding is itself mature.
 - **Node major**: bump `NODE_VERSION` in the Dockerfile, `.nvmrc` and
   `@types/node` together (Dependabot ignores `@types/node` majors for this
-  reason); CI builds the image, so a breaking change shows up there.
+  reason); CI builds the image, so a breaking change shows up there. Node 25+
+  ships without Corepack; the Dockerfile installs the pnpm release pinned in
+  `package.json` with npm, so a bump needs no change there.
 - **Certificates**: belong to whatever terminates TLS (reverse proxy, Ingress,
   the cloud). The app never sees them.
 

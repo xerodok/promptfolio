@@ -54,18 +54,21 @@ there to rank options, not to invoice you.
 ## Image and footprint
 
 The runtime stage is bare Alpine plus the Node binary (debug symbols stripped)
-and its two runtime libraries, running as an unprivileged user. Measured on
-one build in 2026-10, so you can judge the alternatives:
+and its three runtime libraries, running as an unprivileged user. The
+alternatives were measured on one build in 2026-10 (Node 22); the default row
+is the 2026-12 build on Node 26:
 
-| Runtime base                         | Image  | Notes                          |
-| ------------------------------------ | ------ | ------------------------------ |
-| `node:22-alpine` (the obvious one)   | 322 MB | npm, corepack, yarn never used |
-| `gcr.io/distroless/nodejs22`         | 288 MB | no shell at all, uid 65532     |
-| **Alpine + stripped Node (default)** | 210 MB | `sh` present, uid 100          |
-| `pnpm export:static` (no server)     | ~1 MB  | static files                   |
+| Runtime base                            | Image  | Notes                          |
+| --------------------------------------- | ------ | ------------------------------ |
+| `node:<major>-alpine` (the obvious one) | 322 MB | npm, corepack, yarn never used |
+| `gcr.io/distroless/nodejs<major>`       | 288 MB | no shell at all, uid 65532     |
+| **Alpine + stripped Node (default)**    | 210 MB | `sh` present, uid 100          |
+| `pnpm export:static` (no server)        | ~1 MB  | static files                   |
 
-The app layer (standalone server, static assets, `public/`) is about 60 MB;
-the Node binary is the rest, so ~250 MB is the floor for any Node server.
+The app layer (standalone server, static assets, `public/`) is about 25 MB
+since sharp left the output in 1.2; the stripped Node binary is 122 MB and
+Alpine with its three libraries about 12 MB. The Node binary is the floor for
+any Node server image.
 There is no `wget` or `curl` in the image: the health probe is
 `scripts/healthcheck.mjs`, run with `node`.
 

@@ -27,7 +27,7 @@ face by accident; a fork that wants its photo in the repo adds it with
 | ----------------- | --------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `APP_VERSION`     | `dev`     | shown by `/api/health` (`version`) and the `uname`-style commands                                                                                                      |
 | `GIT_SHA`         | `unknown` | shown by `/api/health` (`commit`)                                                                                                                                      |
-| `NODE_VERSION`    | `22`      | Node major for the build and the runtime binary                                                                                                                        |
+| `NODE_VERSION`    | `26`      | Node major for the build and the runtime binary                                                                                                                        |
 | `CSP_EXTRA_HOSTS` | empty     | origins (space-separated) appended to `script-src` and `connect-src` of the Content Security Policy, e.g. a CDN's analytics beacon; see `SECURITY.md`                  |
 | `CSP_REPORT_ONLY` | empty     | `1` sends the Content Security Policy as `Content-Security-Policy-Report-Only`: violations are logged in the browser console and nothing is blocked; see `SECURITY.md` |
 
