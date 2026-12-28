@@ -11,7 +11,7 @@
 # Since sharp left the standalone output (1.2) the image is ~210 MB.
 # Deleting files in a later layer never shrinks an image, so the runtime
 # starts from bare Alpine and copies in only the Node binary (debug symbols
-# stripped) and its two runtime libraries. For the true minimum, skip the
+# stripped) and its three runtime libraries. For the true minimum, skip the
 # server entirely: `pnpm export:static` is ~1 MB of files.
 
 ARG NODE_VERSION=26
@@ -51,7 +51,8 @@ RUN apk add --no-cache binutils && strip /usr/local/bin/node
 
 # --- runtime: bare Alpine + Node + the standalone output, as an unprivileged user
 FROM alpine:3.25 AS runtime
-RUN apk add --no-cache libstdc++ libgcc && addgroup -S app && adduser -S -G app app
+# libatomic: required by the Node 26 binary (the official image installs it too).
+RUN apk add --no-cache libstdc++ libgcc libatomic && addgroup -S app && adduser -S -G app app
 COPY --from=nodebin /usr/local/bin/node /usr/local/bin/node
 ARG APP_VERSION=dev
 ARG GIT_SHA=unknown
