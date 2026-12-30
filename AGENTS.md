@@ -27,7 +27,7 @@ fails the build, never a page.
 | Language    | TypeScript, strict                                     | `pnpm typecheck` must pass.                       |
 | Validation  | Zod 4                                                  | `src/lib/resume/schema.ts`.                       |
 | Tests       | Vitest, Testing Library, jsdom                         | `pnpm test`.                                      |
-| Lint/format | ESLint 9 (eslint-config-next), Prettier 3              | `pnpm lint`, `pnpm format:check`.                 |
+| Lint/format | ESLint 10 (eslint-config-next), Prettier 3             | `pnpm lint`, `pnpm format:check`.                 |
 | Fonts       | `@fontsource-variable` Source Sans 3 / Source Code Pro | Self-hosted; no Google Fonts at build or runtime. |
 | Package mgr | pnpm (version pinned in `package.json`)                | Use `pnpm`, never npm or yarn.                    |
 | Node        | 26 (`.nvmrc`)                                          | Node 25+ has no Corepack: `npm install -g pnpm`.  |
